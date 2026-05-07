@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Manrope:wght@200..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Noto Serif", serif;
+  --font-sans: "Manrope", sans-serif;
+
+  --color-brand-brown: #251006;
+  --color-brand-amber: #904d10;
+  --color-brand-cream: #fbf9f5;
+  --color-brand-gold: #af8c47;
+
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-brand-cream text-brand-brown selection:bg-brand-amber/20;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+}
+
+.glass-panel {
+  @apply bg-brand-cream/40 backdrop-blur-xl border border-brand-gold/20;
+}
+
+.gold-glow {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gold-glow:hover {
+  box-shadow: 0 0 30px rgba(175, 140, 71, 0.2);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brand-cream;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-brown/10 rounded-full hover:bg-brand-brown/20 transition-colors;
+}
